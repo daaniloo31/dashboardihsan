@@ -1,0 +1,191 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Monitoring Kandang Ayam</title>
+    <!-- Memuat Tailwind CSS dari CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Konfigurasi Tailwind untuk warna kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#1e293b', // Warna latar belakang gelap
+                        'card-dark': '#2d3748',    // Warna kartu yang sedikit lebih terang
+                        'accent-blue': '#4a90e2',
+                        'accent-red': '#ff6347',
+                        'accent-yellow': '#f6a623',
+                        'accent-purple': '#800080',
+                        'accent-green': '#32cd32',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Menggunakan font Inter untuk tampilan yang bersih -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Menggunakan font digital untuk tampilan jam */
+        .digital-font {
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body class="bg-primary-dark text-white p-4 md:p-8 min-h-screen">
+
+    <!-- Kontainer utama dashboard dengan grid layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+        
+        <!-- Kolom Kiri dan Tengah (pada desktop) -->
+        <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Header Dashboard -->
+            <div class="col-span-1 md:col-span-2 bg-transparent flex items-center justify-between">
+                <div class="flex items-center">
+                    <!-- Logo ayam sebagai SVG inline -->
+                    <svg class="w-16 h-16 mr-4" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C9.5 2 7.5 4 7.5 6.5C7.5 7.5 8 8 9 8.5C7 9.5 5 11.5 5 14C5 17 8 20 12 22C16 20 19 17 19 14C19 11.5 17 9.5 15 8.5C16 8 16.5 7.5 16.5 6.5C16.5 4 14.5 2 12 2ZM12 4C13.38 4 14.5 5.12 14.5 6.5C14.5 7.88 13.38 9 12 9C10.62 9 9.5 7.88 9.5 6.5C9.5 5.12 10.62 4 12 4ZM12 11C15 11 17 12.5 17 14.5C17 16.5 14.5 18.5 12 19.5C9.5 18.5 7 16.5 7 14.5C7 12.5 9 11 12 11Z" fill="#F6E05E"/>
+                        <path d="M12 2C9.5 2 7.5 4 7.5 6.5C7.5 7.5 8 8 9 8.5C7 9.5 5 11.5 5 14C5 17 8 20 12 22C16 20 19 17 19 14C19 11.5 17 9.5 15 8.5C16 8 16.5 7.5 16.5 6.5C16.5 4 14.5 2 12 2ZM12 4C13.38 4 14.5 5.12 14.5 6.5C14.5 7.88 13.38 9 12 9C10.62 9 9.5 7.88 9.5 6.5C9.5 5.12 10.62 4 12 4ZM12 11C15 11 17 12.5 17 14.5C17 16.5 14.5 18.5 12 19.5C9.5 18.5 7 16.5 7 14.5C7 12.5 9 11 12 11Z" fill="#F6E05E"/>
+                        <path d="M12 2C9.5 2 7.5 4 7.5 6.5C7.5 7.5 8 8 9 8.5C7 9.5 5 11.5 5 14C5 17 8 20 12 22C16 20 19 17 19 14C19 11.5 17 9.5 15 8.5C16 8 16.5 7.5 16.5 6.5C16.5 4 14.5 2 12 2ZM12 4C13.38 4 14.5 5.12 14.5 6.5C14.5 7.88 13.38 9 12 9C10.62 9 9.5 7.88 9.5 6.5C9.5 5.12 10.62 4 12 4ZM12 11C15 11 17 12.5 17 14.5C17 16.5 14.5 18.5 12 19.5C9.5 18.5 7 16.5 7 14.5C7 12.5 9 11 12 11Z" fill="white" stroke="#2D3748" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div>
+                        <h1 class="text-3xl font-bold">DASHBOARD MONITORING KANDANG AYAM</h1>
+                        <p class="text-sm text-gray-400 mt-1">Selamat Datang! <span class="text-yellow-400">Ayam Sehat, Telurpun Lezat!</span></p>
+                    </div>
+                </div>
+                <!-- Waktu digital -->
+                <div class="text-3xl font-bold digital-font">
+                    <span id="currentTime">13:41:30</span>
+                </div>
+            </div>
+
+            <!-- Kartu data utama -->
+            <div class="col-span-1 md:col-span-2 bg-card-dark rounded-xl p-6 shadow-xl">
+                <h2 class="text-2xl font-semibold mb-4">Kandangku</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Kartu jumlah ayam -->
+                    <div class="bg-gray-700 rounded-lg p-4 text-center">
+                        <p class="text-lg text-gray-300">Jumlah Ayam</p>
+                        <h3 class="text-4xl font-bold mt-2">3200 ekor</h3>
+                    </div>
+                    <!-- Kartu jumlah pakan -->
+                    <div class="bg-gray-700 rounded-lg p-4 text-center">
+                        <p class="text-lg text-gray-300">Jumlah Pakan</p>
+                        <h3 class="text-4xl font-bold mt-2">510 Kg</h3>
+                    </div>
+                    <!-- Kartu air minum -->
+                    <div class="bg-gray-700 rounded-lg p-4 text-center">
+                        <p class="text-lg text-gray-300">Air Minum</p>
+                        <h3 class="text-4xl font-bold mt-2">180 L</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kartu Intensitas Cahaya -->
+            <div class="bg-yellow-500 rounded-xl p-6 shadow-xl flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-semibold">Intensitas Cahaya</h2>
+                    <p class="text-sm text-gray-800">Status Lampu: <span class="font-bold text-green-700">MENYALA</span> ✨</p>
+                </div>
+                <div class="text-4xl font-bold">48699 Lux</div>
+            </div>
+
+            <!-- Kartu Suhu Kandang -->
+            <div class="col-12 col-md-8 rounded-xl p-6 shadow-xl flex flex-col justify-between">
+                <div>
+                    <h2 class="text-2xl font-semibold">Suhu Kandang</h2>
+                    <p class="text-sm text-gray-400">Status: <span class="font-bold text-green-400">IDEAL</span></p>
+                </div>
+                <div class="text-5xl font-bold mt-4">27.6°C</div>
+                <p class="text-sm text-gray-400 mt-2">Rekomendasi: <span class="text-green-400">24-30°C</span> untuk ayam petelur</p>
+            </div>
+
+            <!-- Kartu Ketinggian Lokasi -->
+            <div class="bg-card-dark rounded-xl p-6 shadow-xl flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-semibold">Ketinggian Lokasi</h2>
+                    <p class="text-sm text-gray-400">Dari permukaan laut</p>
+                </div>
+                <div class="text-4xl font-bold">452.8 mdpl</div>
+            </div>
+        </div>
+
+        <!-- Kolom Kanan (pada desktop) -->
+        <div class="lg:col-span-1 flex flex-col gap-6">
+
+            <!-- Kartu Grafik Suhu & Kelembaban -->
+            <div class="bg-card-dark rounded-xl p-6 shadow-xl">
+                <h2 class="text-2xl font-semibold">Grafik Suhu & Kelembaban</h2>
+                <!-- Placeholder untuk grafik -->
+                <div class="mt-4 bg-gray-700 h-48 rounded-lg flex items-center justify-center text-gray-400">
+                    <p>Placeholder untuk grafik</p>
+                    <!-- Di sini Anda bisa mengintegrasikan library seperti Chart.js -->
+                </div>
+            </div>
+
+            <!-- Kartu Kontrol Peralatan -->
+            <div class="bg-card-dark rounded-xl p-6 shadow-xl">
+                <h2 class="text-2xl font-semibold mb-4">Kontrol Peralatan</h2>
+                <div class="space-y-4">
+                    <!-- Kontrol Kipas -->
+                    <div class="bg-accent-red rounded-xl p-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-semibold">Kipas</h3>
+                            <p class="text-sm text-gray-100">Status: <span class="font-bold">Mati</span></p>
+                        </div>
+                        <button class="bg-white text-accent-red font-semibold py-2 px-4 rounded-full hover:bg-gray-100 transition-colors">
+                            Nyalakan
+                        </button>
+                    </div>
+                    <!-- Kontrol Pompa -->
+                    <div class="bg-accent-blue rounded-xl p-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-semibold">Pompa</h3>
+                            <p class="text-sm text-gray-100">Status: <span class="font-bold">Mati</span></p>
+                        </div>
+                        <button class="bg-white text-accent-blue font-semibold py-2 px-4 rounded-full hover:bg-gray-100 transition-colors">
+                            Nyalakan
+                        </button>
+                    </div>
+                    <!-- Kontrol Pakan -->
+                    <div class="bg-accent-yellow rounded-xl p-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-semibold">Pakan</h3>
+                            <p class="text-sm text-gray-800">Status: <span class="font-bold">Mati</span></p>
+                        </div>
+                        <button class="bg-white text-accent-yellow font-semibold py-2 px-4 rounded-full hover:bg-gray-100 transition-colors">
+                            Nyalakan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript untuk update waktu secara real-time -->
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const timeElement = document.getElementById('currentTime');
+            
+            // Format jam, menit, dan detik
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            timeElement.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        // Memanggil fungsi updateTime setiap detik
+        setInterval(updateTime, 1000);
+        
+        // Memanggil fungsi sekali saat halaman dimuat untuk menghindari jeda
+        updateTime();
+    </script>
+</body>
+</html>
